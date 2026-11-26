@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://budayakaili.indevs.in/sitemap.xml

@@ -10,6 +10,8 @@
     <meta name="keywords"
         content="Harmoni Budaya Kaili, Event Budaya, Sulawesi Tengah, Hari Pohon Sedunia, Lingkungan Hidup, Festival Budaya, Yayasan Bulava Nusantara Permai">
     <meta name="author" content="Yayasan Bulava Nusantara Permai">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://budayakaili.indevs.in/">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/images/logo-yayasan.png">
@@ -110,15 +112,82 @@
         }
     </script>
 
-    <!-- Google Fonts -->
+    <!-- Google Fonts & Preconnect -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://unpkg.com">
+    <link rel="preconnect" href="https://i.ytimg.com">
     <link
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
 
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Structured Data (JSON-LD) for Search Engines -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Organization",
+                "name": "Yayasan Bulava Nusantara Permai",
+                "url": "https://budayakaili.indevs.in/",
+                "logo": "https://budayakaili.indevs.in/assets/images/logo-yayasan.png",
+                "sameAs": [
+                    "https://www.instagram.com/bulavanusantarapermai",
+                    "https://facebook.com/harmonibudayakaili"
+                ]
+            },
+            {
+                "@type": "Event",
+                "name": "Harmoni Budaya Kaili 2026",
+                "description": "Perayaan budaya Kaili yang menggabungkan seni, tradisi, dan pelestarian alam dalam rangka Hari Pohon Sedunia di Matantimali, Sulawesi Tengah.",
+                "startDate": "2026-11-21T06:00:00+08:00",
+                "endDate": "2026-11-22T23:00:00+08:00",
+                "eventStatus": "https://schema.org/EventScheduled",
+                "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+                "location": {
+                    "@type": "Place",
+                    "name": "Matantimali",
+                    "address": {
+                        "@type": "PostalAddress",
+                        "addressLocality": "Matantimali",
+                        "addressRegion": "Sulawesi Tengah",
+                        "addressCountry": "ID"
+                    }
+                },
+                "organizer": {
+                    "@type": "Organization",
+                    "name": "Yayasan Bulava Nusantara Permai",
+                    "url": "https://budayakaili.indevs.in/"
+                },
+                "image": [
+                    "https://budayakaili.indevs.in/assets/images/banner1.jpeg"
+                ],
+                "isAccessibleForFree": true
+            },
+            {
+                "@type": "VideoObject",
+                "name": "Live Streaming Harmoni Budaya Kaili 2026 - Hari Pertama",
+                "description": "Tayangan ulang siaran langsung Hari Pertama Harmoni Budaya Kaili 2026 di Matantimali, Sulawesi Tengah.",
+                "thumbnailUrl": "https://i.ytimg.com/vi/QItoAK2d3fs/hqdefault.jpg",
+                "uploadDate": "2026-11-21T08:00:00+08:00",
+                "embedUrl": "https://www.youtube.com/embed/QItoAK2d3fs",
+                "contentUrl": "https://www.youtube.com/watch?v=QItoAK2d3fs"
+            },
+            {
+                "@type": "VideoObject",
+                "name": "Live Streaming Harmoni Budaya Kaili 2026 - Hari Kedua",
+                "description": "Tayangan ulang siaran langsung Hari Kedua Harmoni Budaya Kaili 2026 di Matantimali, Sulawesi Tengah.",
+                "thumbnailUrl": "https://i.ytimg.com/vi/acCMOSTiqSM/hqdefault.jpg",
+                "uploadDate": "2026-11-22T08:00:00+08:00",
+                "embedUrl": "https://www.youtube.com/embed/acCMOSTiqSM?start=3760",
+                "contentUrl": "https://www.youtube.com/watch?v=acCMOSTiqSM&t=3760s"
+            }
+        ]
+    }
+    </script>
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="assets/css/style.css">
@@ -157,6 +226,9 @@
                     <a href="#tentang"
                         class="nav-link px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 hover:bg-leaf/10 hover:text-moss"
                         data-lang-id="Tentang" data-lang-en="About">Tentang</a>
+                    <a href="#dokumentasi"
+                        class="nav-link px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 hover:bg-leaf/10 hover:text-moss"
+                        data-lang-id="Dokumentasi" data-lang-en="Documentation">Dokumentasi</a>
                     <a href="#yayasan"
                         class="nav-link px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 hover:bg-leaf/10 hover:text-moss"
                         data-lang-id="Yayasan" data-lang-en="Foundation">Yayasan</a>
@@ -168,16 +240,16 @@
                         data-lang-id="Kemitraan" data-lang-en="Partnership">Kemitraan</a>
 
                     <!-- Search Icon -->
-                    <button id="search-btn"
+                    <button id="search-btn" type="button"
                         class="ml-2 p-2 rounded-lg nav-text-color hover:bg-leaf/10 transition-all duration-300"
-                        title="Cari Informasi">
+                        title="Cari Informasi" aria-label="Cari Informasi">
                         <i data-lucide="search" class="w-5 h-5"></i>
                     </button>
 
                     <!-- Rules / Tata Tertib Icon -->
-                    <button onclick="openRulesModal()"
+                    <button type="button" onclick="openRulesModal()"
                         class="p-2 rounded-lg nav-text-color hover:bg-leaf/10 transition-all duration-300"
-                        title="Tata Tertib & Himbauan Event">
+                        title="Tata Tertib & Himbauan Event" aria-label="Tata Tertib dan Himbauan Event">
                         <i data-lucide="shield-alert" class="w-5 h-5"></i>
                     </button>
 
@@ -203,7 +275,8 @@
                             class="lang-btn-mobile w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-bold transition-all duration-300"
                             data-lang="en">EN</button>
                     </div>
-                    <button id="mobile-menu-btn" class="p-2 rounded-lg hover:bg-leaf/10 transition-all">
+                    <button id="mobile-menu-btn" type="button" aria-label="Buka menu navigasi"
+                        class="p-2 rounded-lg hover:bg-leaf/10 transition-all">
                         <i data-lucide="menu" class="w-6 h-6 nav-text-color"></i>
                     </button>
                 </div>
@@ -220,6 +293,9 @@
                     class="mobile-nav-link block px-4 py-3 rounded-xl text-gray-700 font-semibold hover:bg-forest-50 hover:text-moss transition-all"
                     data-lang-id="Tentang Event" data-lang-en="About Event">Tentang
                     Event</a>
+                <a href="#dokumentasi"
+                    class="mobile-nav-link block px-4 py-3 rounded-xl text-gray-700 font-semibold hover:bg-forest-50 hover:text-moss transition-all"
+                    data-lang-id="Dokumentasi" data-lang-en="Documentation">Dokumentasi</a>
                 <a href="#yayasan"
                     class="mobile-nav-link block px-4 py-3 rounded-xl text-gray-700 font-semibold hover:bg-forest-50 hover:text-moss transition-all"
                     data-lang-id="Yayasan" data-lang-en="Foundation">Yayasan</a>
@@ -229,10 +305,10 @@
                 <a href="#kemitraan"
                     class="mobile-nav-link block px-4 py-3 rounded-xl text-gray-700 font-semibold hover:bg-forest-50 hover:text-moss transition-all"
                     data-lang-id="Kemitraan" data-lang-en="Partnership">Kemitraan</a>
-                <a href="#pendaftaran"
-                    class="block mt-3 px-6 py-3 bg-gradient-to-r from-leaf to-moss text-white text-center font-bold rounded-xl shadow-lg"
-                    data-lang-id="Daftar Sekarang" data-lang-en="Register Now">Daftar
-                    Sekarang</a>
+                <a href="#dokumentasi"
+                    class="mobile-nav-link block mt-3 px-6 py-3 bg-gradient-to-r from-leaf to-moss text-white text-center font-bold rounded-xl shadow-lg"
+                    data-lang-id="Lihat Dokumentasi" data-lang-en="View Documentation">Lihat
+                    Dokumentasi</a>
             </div>
         </div>
     </nav>
@@ -256,22 +332,22 @@
                             <span
                                 class="inline-flex items-center gap-2 px-4 py-2 bg-leaf/20 backdrop-blur-sm border border-leaf/30 rounded-full text-leaf text-sm font-semibold mb-6">
                                 <i data-lucide="calendar" class="w-4 h-4"></i>
-                                <span data-t="hero1_badge">21 November - 22 November 2026 — Hari Pohon Sedunia</span>
+                                <span data-t="hero1_badge">21 November - 22 November 2026 - Hari Pohon Sedunia</span>
                             </span>
-                            <h2 class="text-4xl md:text-6xl lg:text-7xl font-heading font-bold text-white leading-tight mb-6"
+                            <h1 class="text-4xl md:text-6xl lg:text-7xl font-heading font-bold text-white leading-tight mb-6"
                                 data-t="hero1_title">
                                 Harmoni<br>
                                 <span
                                     class="text-transparent bg-clip-text bg-gradient-to-r from-green-300 to-emerald-400">Budaya
                                     Kaili</span>
-                            </h2>
+                            </h1>
                             <p class="text-lg text-gray-200 leading-relaxed mb-8 max-w-xl" data-t="hero1_desc">Merayakan
                                 keindahan budaya Kaili yang hidup berdampingan selaras dengan alam, dalam semangat
                                 melestarikan lingkungan hidup.</p>
                             <div class="flex flex-wrap gap-4">
-                                <a href="#pendaftaran"
+                                <a href="#dokumentasi"
                                     class="group px-8 py-4 bg-gradient-to-r from-leaf to-moss text-white font-bold rounded-full shadow-2xl shadow-leaf/30 hover:shadow-leaf/50 hover:scale-105 transition-all duration-300 flex items-center gap-2">
-                                    <span data-t="hero1_cta1">Daftar Sekarang</span>
+                                    <span data-t="hero1_cta1">Lihat Dokumentasi</span>
                                     <i data-lucide="arrow-right"
                                         class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
                                 </a>
@@ -556,7 +632,7 @@
                             mendiami sebagian besar wilayah Propinsi Sulawesi Tengah, tepatnya berada di wilayah Kota
                             Palu. Etnik Kaili memiliki beberapa rumpun sub etnik yaitu <em
                                 class="font-semibold text-moss">Ledo,
-                                Tara, Rai, Ado, Ija, Unde, Inde, Taa, Daa, Doi, Rai, Lauje, Tialo, Uma, Moma, Tado, Edo,
+                                Tara, Rai, Ado, Ija, Unde, Inde, Taa, Daa, Doi, Lauje, Tialo, Uma, Moma, Tado, Edo,
                                 Baree</em>. Setiap sub etnis memiliki khas dalam seni budaya tradisinya. Ditandai dengan
                             banyaknya kesenian Rakyat dari masing-masing subetnis dan upacara adat tradisinya yang
                             berbeda.
@@ -687,6 +763,295 @@
     </section>
 
     <!-- =========================================
+         SECTION: DOKUMENTASI & GALERI RECAP
+    ========================================= -->
+    <section id="dokumentasi"
+        class="relative py-24 lg:py-32 bg-gradient-to-b from-forest-50/40 via-white to-white overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-leaf via-emerald-400 to-moss"></div>
+        <div class="absolute top-24 right-10 w-80 h-80 bg-leaf/5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-24 left-10 w-72 h-72 bg-emerald-500/5 rounded-full blur-3xl"></div>
+
+        <div class="relative max-w-7xl mx-auto px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-16 scroll-animate" data-animation="fade-up">
+                <span
+                    class="inline-flex items-center gap-2 px-5 py-2 bg-forest-50 border border-forest-100 rounded-full text-moss text-sm font-semibold mb-4">
+                    <i data-lucide="camera" class="w-4 h-4"></i>
+                    <span data-t="dok_badge">Dokumentasi &amp; Recap</span>
+                </span>
+                <h2 class="text-3xl md:text-5xl font-heading font-bold text-gray-900 mb-4" data-t="dok_title">
+                    Kilas Balik <span class="text-leaf">Harmoni Budaya Kaili</span>
+                </h2>
+                <p class="text-gray-500 max-w-2xl mx-auto" data-t="dok_desc">
+                    Saksikan kembali tayangan ulang siaran langsung dan momen terbaik perayaan budaya Kaili bersama alam di Matantimali.
+                </p>
+                <div class="w-24 h-1.5 bg-gradient-to-r from-leaf to-moss rounded-full mx-auto mt-4"></div>
+            </div>
+
+            <!-- Sub-bagian 1: Tayangan Ulang Live Streaming YouTube -->
+            <div class="mb-20">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8 scroll-animate"
+                    data-animation="fade-up">
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-11 h-11 bg-gradient-to-br from-leaf to-moss rounded-xl flex items-center justify-center shadow-md flex-shrink-0">
+                            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xl md:text-2xl font-heading font-bold text-gray-900"
+                                data-t="dok_video_heading">Tayangan Ulang Live Streaming</h3>
+                            <p class="text-sm text-gray-500" data-t="dok_video_sub">Siaran langsung resmi Hari Pertama &amp; Hari Kedua melalui YouTube</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <!-- Video Hari 1 -->
+                    <div class="scroll-animate group bg-white rounded-3xl border border-forest-100 shadow-xl shadow-forest-100/40 overflow-hidden hover:-translate-y-1 transition-all duration-300"
+                        data-animation="fade-up">
+                        <div class="yt-facade relative w-full aspect-video bg-forest-950 overflow-hidden cursor-pointer group/play"
+                            data-yt-id="QItoAK2d3fs"
+                            data-yt-url="https://www.youtube.com/watch?v=QItoAK2d3fs"
+                            data-yt-title="Live Streaming Harmoni Budaya Kaili 2026 - Hari Pertama"
+                            onclick="playYouTubeEmbed(this)">
+                            <img src="https://i.ytimg.com/vi/QItoAK2d3fs/hqdefault.jpg"
+                                alt="Live Streaming Harmoni Budaya Kaili 2026 - Hari Pertama"
+                                loading="lazy" decoding="async"
+                                class="w-full h-full object-cover group-hover/play:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-forest-950/35 group-hover/play:bg-forest-950/20 transition-colors"></div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-red-600/95 group-hover/play:bg-red-600 group-hover/play:scale-110 text-white flex items-center justify-center shadow-2xl transition-all duration-300">
+                                    <svg class="w-7 h-7 sm:w-8 sm:h-8 ml-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path d="M8 5v14l11-7z"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between gap-3 mb-3">
+                                <span
+                                    class="inline-flex items-center gap-1.5 px-3 py-1 bg-forest-50 border border-forest-100 rounded-full text-moss text-xs font-bold">
+                                    <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                                    <span data-t="dok_day1_badge">Hari Pertama - 21 Nov 2026</span>
+                                </span>
+                                <a href="https://www.youtube.com/watch?v=QItoAK2d3fs" target="_blank" rel="noopener noreferrer"
+                                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-moss hover:text-leaf transition-colors">
+                                    <span data-t="dok_watch_yt">Tonton di YouTube</span>
+                                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                </a>
+                            </div>
+                            <h4 class="text-lg font-heading font-bold text-gray-900 mb-1.5" data-t="dok_day1_title">
+                                Siaran Langsung Hari Pertama
+                            </h4>
+                            <p class="text-sm text-gray-600 leading-relaxed" data-t="dok_day1_desc">
+                                Pembukaan festival, pertunjukan tari dan musik tradisional Kaili, serta rangkaian aksi pelestarian lingkungan.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Video Hari 2 -->
+                    <div class="scroll-animate group bg-white rounded-3xl border border-forest-100 shadow-xl shadow-forest-100/40 overflow-hidden hover:-translate-y-1 transition-all duration-300"
+                        data-animation="fade-up" style="animation-delay: 0.15s;">
+                        <div class="yt-facade relative w-full aspect-video bg-forest-950 overflow-hidden cursor-pointer group/play"
+                            data-yt-id="acCMOSTiqSM"
+                            data-yt-start="3760"
+                            data-yt-url="https://www.youtube.com/watch?v=acCMOSTiqSM&t=3760s"
+                            data-yt-title="Live Streaming Harmoni Budaya Kaili 2026 - Hari Kedua"
+                            onclick="playYouTubeEmbed(this)">
+                            <img src="https://i.ytimg.com/vi/acCMOSTiqSM/hqdefault.jpg"
+                                alt="Live Streaming Harmoni Budaya Kaili 2026 - Hari Kedua"
+                                loading="lazy" decoding="async"
+                                class="w-full h-full object-cover group-hover/play:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-forest-950/35 group-hover/play:bg-forest-950/20 transition-colors"></div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-red-600/95 group-hover/play:bg-red-600 group-hover/play:scale-110 text-white flex items-center justify-center shadow-2xl transition-all duration-300">
+                                    <svg class="w-7 h-7 sm:w-8 sm:h-8 ml-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path d="M8 5v14l11-7z"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between gap-3 mb-3">
+                                <span
+                                    class="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 border border-emerald-100 rounded-full text-emerald-700 text-xs font-bold">
+                                    <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                                    <span data-t="dok_day2_badge">Hari Kedua - 22 Nov 2026</span>
+                                </span>
+                                <a href="https://www.youtube.com/watch?v=acCMOSTiqSM&t=3760s" target="_blank" rel="noopener noreferrer"
+                                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-moss hover:text-leaf transition-colors">
+                                    <span data-t="dok_watch_yt">Tonton di YouTube</span>
+                                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                </a>
+                            </div>
+                            <h4 class="text-lg font-heading font-bold text-gray-900 mb-1.5" data-t="dok_day2_title">
+                                Siaran Langsung Hari Kedua
+                            </h4>
+                            <p class="text-sm text-gray-600 leading-relaxed" data-t="dok_day2_desc">
+                                Puncak perayaan Harmoni Budaya Kaili 2026, panggung seni rakyat, pameran kerajinan, dan penutupan acara.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sub-bagian 2: Galeri Foto Dokumentasi -->
+            <div>
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8 scroll-animate"
+                    data-animation="fade-up">
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-11 h-11 bg-gradient-to-br from-emerald-400 to-teal-600 rounded-xl flex items-center justify-center shadow-md">
+                            <i data-lucide="images" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl md:text-2xl font-heading font-bold text-gray-900"
+                                data-t="dok_photo_heading">Galeri Foto Momen Acara</h3>
+                            <p class="text-sm text-gray-500" data-t="dok_photo_sub">Klik foto untuk melihat tampilan penuh</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Album 1 -->
+                    <button type="button" onclick="openGalleryAlbum('musik_tari')"
+                        class="scroll-animate group relative aspect-[4/3] rounded-3xl overflow-hidden shadow-lg border border-forest-100 text-left focus:outline-none focus:ring-4 focus:ring-leaf/30"
+                        data-animation="fade-up">
+                        <img src="assets/images/banner1.jpeg" alt="Pertunjukan Musik &amp; Tarian Tradisional Kaili"
+                            loading="lazy" decoding="async"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-forest-950/80 via-forest-950/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity">
+                        </div>
+                        <div
+                            class="absolute top-4 right-4 px-2.5 h-8 rounded-full bg-black/45 backdrop-blur-sm text-white text-xs font-semibold flex items-center gap-1.5">
+                            <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                            <span data-album-count="musik_tari">3</span>
+                        </div>
+                        <div class="absolute bottom-0 inset-x-0 p-5">
+                            <p class="text-white font-semibold text-sm leading-snug" data-t="dok_photo1_cap">
+                                Pertunjukan Musik &amp; Tarian Tradisional Kaili
+                            </p>
+                        </div>
+                    </button>
+
+                    <!-- Album 2 -->
+                    <button type="button" onclick="openGalleryAlbum('panggung_utama')"
+                        class="scroll-animate group relative aspect-[4/3] rounded-3xl overflow-hidden shadow-lg border border-forest-100 text-left focus:outline-none focus:ring-4 focus:ring-leaf/30"
+                        data-animation="fade-up" style="animation-delay: 0.08s;">
+                        <img src="assets/images/banner5.JPG" alt="Alunan Lalove &amp; Gimba di Panggung Utama"
+                            loading="lazy" decoding="async"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-forest-950/80 via-forest-950/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity">
+                        </div>
+                        <div
+                            class="absolute top-4 right-4 px-2.5 h-8 rounded-full bg-black/45 backdrop-blur-sm text-white text-xs font-semibold flex items-center gap-1.5">
+                            <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                            <span data-album-count="panggung_utama">2</span>
+                        </div>
+                        <div class="absolute bottom-0 inset-x-0 p-5">
+                            <p class="text-white font-semibold text-sm leading-snug" data-t="dok_photo2_cap">
+                                Alunan Lalove &amp; Gimba di Panggung Utama
+                            </p>
+                        </div>
+                    </button>
+
+                    <!-- Album 3 -->
+                    <button type="button" onclick="openGalleryAlbum('tanam_pohon')"
+                        class="scroll-animate group relative aspect-[4/3] rounded-3xl overflow-hidden shadow-lg border border-forest-100 text-left focus:outline-none focus:ring-4 focus:ring-leaf/30"
+                        data-animation="fade-up" style="animation-delay: 0.16s;">
+                        <img src="assets/images/banner4.png" alt="Aksi Penanaman Pohon Hari Pohon Sedunia"
+                            loading="lazy" decoding="async"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-forest-950/80 via-forest-950/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity">
+                        </div>
+                        <div
+                            class="absolute top-4 right-4 px-2.5 h-8 rounded-full bg-black/45 backdrop-blur-sm text-white text-xs font-semibold flex items-center gap-1.5">
+                            <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                            <span data-album-count="tanam_pohon">2</span>
+                        </div>
+                        <div class="absolute bottom-0 inset-x-0 p-5">
+                            <p class="text-white font-semibold text-sm leading-snug" data-t="dok_photo3_cap">
+                                Aksi Penanaman Pohon Hari Pohon Sedunia
+                            </p>
+                        </div>
+                    </button>
+
+                    <!-- Album 4 -->
+                    <button type="button" onclick="openGalleryAlbum('kerajinan')"
+                        class="scroll-animate group relative aspect-[4/3] rounded-3xl overflow-hidden shadow-lg border border-forest-100 text-left focus:outline-none focus:ring-4 focus:ring-leaf/30"
+                        data-animation="fade-up" style="animation-delay: 0.24s;">
+                        <img src="assets/images/banner3.png" alt="Pameran Kerajinan &amp; Busana Adat Kaili"
+                            loading="lazy" decoding="async"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-forest-950/80 via-forest-950/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity">
+                        </div>
+                        <div
+                            class="absolute top-4 right-4 px-2.5 h-8 rounded-full bg-black/45 backdrop-blur-sm text-white text-xs font-semibold flex items-center gap-1.5">
+                            <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                            <span data-album-count="kerajinan">2</span>
+                        </div>
+                        <div class="absolute bottom-0 inset-x-0 p-5">
+                            <p class="text-white font-semibold text-sm leading-snug" data-t="dok_photo4_cap">
+                                Pameran Kerajinan &amp; Busana Adat Kaili
+                            </p>
+                        </div>
+                    </button>
+
+                    <!-- Album 5 -->
+                    <button type="button" onclick="openGalleryAlbum('masyarakat')"
+                        class="scroll-animate group relative aspect-[4/3] rounded-3xl overflow-hidden shadow-lg border border-forest-100 text-left focus:outline-none focus:ring-4 focus:ring-leaf/30"
+                        data-animation="fade-up" style="animation-delay: 0.32s;">
+                        <img src="assets/images/tentang-1.png" alt="Kebersamaan Masyarakat Adat Kaili"
+                            loading="lazy" decoding="async"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-forest-950/80 via-forest-950/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity">
+                        </div>
+                        <div
+                            class="absolute top-4 right-4 px-2.5 h-8 rounded-full bg-black/45 backdrop-blur-sm text-white text-xs font-semibold flex items-center gap-1.5">
+                            <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                            <span data-album-count="masyarakat">2</span>
+                        </div>
+                        <div class="absolute bottom-0 inset-x-0 p-5">
+                            <p class="text-white font-semibold text-sm leading-snug" data-t="dok_photo5_cap">
+                                Kebersamaan Masyarakat Adat Kaili
+                            </p>
+                        </div>
+                    </button>
+
+                    <!-- Album 6 -->
+                    <button type="button" onclick="openGalleryAlbum('matantimali')"
+                        class="scroll-animate group relative aspect-[4/3] rounded-3xl overflow-hidden shadow-lg border border-forest-100 text-left focus:outline-none focus:ring-4 focus:ring-leaf/30"
+                        data-animation="fade-up" style="animation-delay: 0.4s;">
+                        <img src="assets/images/tentang-2.jpg" alt="Suasana Perayaan Budaya di Matantimali"
+                            loading="lazy" decoding="async"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-forest-950/80 via-forest-950/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity">
+                        </div>
+                        <div
+                            class="absolute top-4 right-4 px-2.5 h-8 rounded-full bg-black/45 backdrop-blur-sm text-white text-xs font-semibold flex items-center gap-1.5">
+                            <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                            <span data-album-count="matantimali">2</span>
+                        </div>
+                        <div class="absolute bottom-0 inset-x-0 p-5">
+                            <p class="text-white font-semibold text-sm leading-snug" data-t="dok_photo6_cap">
+                                Suasana Perayaan Budaya di Matantimali
+                            </p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
          SECTION 3: TENTANG YAYASAN
     ========================================= -->
     <section id="yayasan"
@@ -769,8 +1134,47 @@
                 <div class="w-24 h-1.5 bg-gradient-to-r from-leaf to-moss rounded-full mx-auto mt-4"></div>
             </div>
 
+            <!-- Registration Closed Notice (tampil saat EVENT_CONFIG.registrationOpen = false) -->
+            <div id="registration-closed-card" class="max-w-2xl mx-auto mb-4 scroll-animate" data-animation="fade-up">
+                <div
+                    class="relative bg-gradient-to-br from-forest-50 via-white to-emerald-50/70 rounded-3xl shadow-xl shadow-forest-100/50 border border-forest-100 p-8 md:p-12 text-center overflow-hidden">
+                    <div
+                        class="w-20 h-20 mx-auto bg-gradient-to-br from-leaf to-moss rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-leaf/30">
+                        <i data-lucide="calendar-check" class="w-10 h-10 text-white"></i>
+                    </div>
+                    <span
+                        class="inline-flex items-center gap-2 px-4 py-1.5 bg-amber-50 border border-amber-200 rounded-full text-amber-700 text-xs font-bold uppercase tracking-wider mb-4">
+                        <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                        <span data-t="reg_closed_badge">Pendaftaran Ditutup</span>
+                    </span>
+                    <h3 class="text-2xl md:text-3xl font-heading font-bold text-gray-900 mb-4"
+                        data-t="reg_closed_title">
+                        Terima Kasih Telah Menjadi Bagian dari <span class="text-leaf">Harmoni Budaya Kaili 2026</span>
+                    </h3>
+                    <p class="text-gray-600 leading-relaxed mb-4" data-t="reg_closed_desc">
+                        Rangkaian acara Harmoni Budaya Kaili 2026 telah selesai dilaksanakan. Formulir pendaftaran
+                        pengunjung dan penampil saat ini telah dinonaktifkan.
+                    </p>
+                    <p class="text-sm text-gray-500 mb-8" data-t="reg_closed_info">
+                        Ikuti media sosial kami untuk dokumentasi kegiatan dan informasi event budaya berikutnya.
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center gap-4">
+                        <a href="#sosmed"
+                            class="px-7 py-3.5 bg-gradient-to-r from-leaf to-moss text-white font-bold rounded-full shadow-lg shadow-leaf/30 hover:shadow-leaf/50 hover:scale-105 transition-all duration-300 inline-flex items-center gap-2">
+                            <i data-lucide="share-2" class="w-4 h-4"></i>
+                            <span data-t="reg_closed_cta_sosmed">Ikuti Media Sosial</span>
+                        </a>
+                        <a href="#yayasan"
+                            class="px-7 py-3.5 bg-white border border-forest-200 text-moss font-bold rounded-full hover:bg-forest-50 transition-all duration-300 inline-flex items-center gap-2">
+                            <i data-lucide="building-2" class="w-4 h-4"></i>
+                            <span data-t="reg_closed_cta_yayasan">Tentang Yayasan</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
             <!-- Tab Selector -->
-            <div class="flex justify-center mb-12 scroll-animate" data-animation="fade-up">
+            <div id="registration-tabs" class="hidden flex justify-center mb-12 scroll-animate" data-animation="fade-up">
                 <div class="inline-flex bg-forest-50 p-1.5 rounded-2xl border border-forest-100">
                     <button id="tab-pengunjung"
                         class="form-tab active-tab px-8 py-3 rounded-xl text-sm font-bold transition-all duration-300 flex items-center gap-2"
@@ -788,7 +1192,7 @@
             </div>
 
             <!-- Form Container -->
-            <div class="max-w-3xl mx-auto">
+            <div id="registration-forms" class="hidden max-w-3xl mx-auto">
                 <!-- Pengunjung Form -->
                 <div id="form-pengunjung" class="form-panel scroll-animate" data-animation="fade-up">
                     <div
@@ -808,6 +1212,7 @@
                         </div>
                         <form id="formPengunjung" class="p-8 space-y-6 web3form">
                             <input type="hidden" name="form_type" value="pengunjung">
+                            <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
                             <div class="grid md:grid-cols-2 gap-6">
                                 <div>
                                     <label class="block text-sm font-semibold text-gray-700 mb-2"
@@ -887,6 +1292,7 @@
                         </div>
                         <form id="formPenampil" class="p-8 space-y-6 web3form">
                             <input type="hidden" name="form_type" value="penampil">
+                            <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
                             <div class="grid md:grid-cols-2 gap-6">
                                 <div>
                                     <label class="block text-sm font-semibold text-gray-700 mb-2"
@@ -1209,7 +1615,7 @@
             <!-- Social Media Cards -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto">
                 <!-- Instagram -->
-                <a href="https://www.instagram.com/bulavanusantarapermai" target="_blank" rel="noopener"
+                <a href="https://www.instagram.com/bulavanusantarapermai" target="_blank" rel="noopener noreferrer"
                     class="scroll-animate group relative overflow-hidden rounded-3xl p-8 text-center bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-100 hover:shadow-xl hover:shadow-purple-100/50 hover:-translate-y-2 transition-all duration-500"
                     data-animation="fade-up">
                     <div
@@ -1231,7 +1637,7 @@
                 </a>
 
                 <!-- Facebook -->
-                <a href="https://facebook.com/harmonibudayakaili" target="_blank" rel="noopener"
+                <a href="https://facebook.com/harmonibudayakaili" target="_blank" rel="noopener noreferrer"
                     class="scroll-animate group relative overflow-hidden rounded-3xl p-8 text-center bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-100 hover:shadow-xl hover:shadow-blue-100/50 hover:-translate-y-2 transition-all duration-500"
                     data-animation="fade-up" style="animation-delay: 0.1s;">
                     <div
@@ -1309,6 +1715,10 @@
                                 class="text-gray-400 text-sm hover:text-leaf transition-colors flex items-center gap-2"><i
                                     data-lucide="chevron-right" class="w-4 h-4"></i> <span data-lang-id="Tentang Event"
                                     data-lang-en="About Event">Tentang Event</span></a></li>
+                        <li><a href="#dokumentasi"
+                                class="text-gray-400 text-sm hover:text-leaf transition-colors flex items-center gap-2"><i
+                                    data-lucide="chevron-right" class="w-4 h-4"></i> <span data-lang-id="Dokumentasi"
+                                    data-lang-en="Documentation">Dokumentasi</span></a></li>
                         <li><a href="#yayasan"
                                 class="text-gray-400 text-sm hover:text-leaf transition-colors flex items-center gap-2"><i
                                     data-lucide="chevron-right" class="w-4 h-4"></i> <span data-lang-id="Yayasan"
@@ -1346,14 +1756,14 @@
 
                     <!-- Social Icons -->
                     <div class="flex gap-3 mt-6">
-                        <a href="https://www.instagram.com/bulavanusantarapermai" target="_blank" rel="noopener"
+                        <a href="https://www.instagram.com/bulavanusantarapermai" target="_blank" rel="noopener noreferrer"
                             class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:bg-leaf hover:text-white hover:border-leaf transition-all duration-300 hover:scale-110">
                             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
                                 <path fill-rule="evenodd" clip-rule="evenodd"
                                     d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 7.315c-2.585 0-4.685 2.1-4.685 4.685s2.1 4.685 4.685 4.685 4.685-2.1 4.685-4.685-2.1-4.685-4.685-4.685zm0 7.23a2.545 2.545 0 110-5.09 2.545 2.545 0 010 5.09zm3.225-5.902a1.08 1.08 0 11-2.16 0 1.08 1.08 0 012.16 0z" />
                             </svg>
                         </a>
-                        <a href="https://facebook.com/harmonibudayakaili" target="_blank" rel="noopener"
+                        <a href="https://facebook.com/harmonibudayakaili" target="_blank" rel="noopener noreferrer"
                             class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:bg-leaf hover:text-white hover:border-leaf transition-all duration-300 hover:scale-110">
                             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
                                 <path
@@ -1370,7 +1780,7 @@
                 <p class="text-gray-500 text-sm" data-t="footer_copy">&copy; 2026 Harmoni Budaya Kaili. All rights
                     reserved.</p>
                 <p class="text-gray-600 text-xs flex items-center gap-1" data-t="footer_made">Dibuat oleh <a
-                        href="https://devupstudio.my.id/" target="_blank" rel="noopener"
+                        href="https://devupstudio.my.id/" target="_blank" rel="noopener noreferrer"
                         class="text-gray-400 hover:text-leaf transition-colors">DevUp Studio</a></p>
             </div>
         </div>
@@ -1568,6 +1978,49 @@
                         Lanjutkan Menjelajahi Website
                     </button>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery Lightbox Modal (Album Slide) -->
+    <div id="gallery-modal"
+        class="fixed inset-0 z-[110] flex items-center justify-center p-3 sm:p-6 opacity-0 invisible transition-all duration-300">
+        <div class="absolute inset-0 bg-forest-950/90 backdrop-blur-md" onclick="closeGalleryModal()"></div>
+        <div id="gallery-modal-content"
+            class="relative max-w-4xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl transform scale-95 transition-all duration-300">
+            <!-- Header bar inside image area -->
+            <button onclick="closeGalleryModal()" aria-label="Tutup galeri"
+                class="absolute top-3 right-3 z-20 w-10 h-10 rounded-full bg-black/55 hover:bg-black/75 text-white flex items-center justify-center transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <!-- Main Slide Stage -->
+            <div id="gallery-stage" class="relative bg-forest-950 flex items-center justify-center select-none">
+                <img id="gallery-modal-img" src="" alt=""
+                    class="w-full h-[52vh] sm:h-[65vh] object-contain transition-opacity duration-200">
+
+                <!-- Prev / Next Buttons -->
+                <button id="gallery-prev" type="button" onclick="prevGallerySlide()" aria-label="Foto sebelumnya"
+                    class="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/50 hover:bg-leaf text-white flex items-center justify-center backdrop-blur-sm transition-all duration-200">
+                    <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                </button>
+                <button id="gallery-next" type="button" onclick="nextGallerySlide()" aria-label="Foto berikutnya"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/50 hover:bg-leaf text-white flex items-center justify-center backdrop-blur-sm transition-all duration-200">
+                    <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Caption, Counter & Thumbnail Strip -->
+            <div class="p-4 sm:p-5 bg-white border-t border-gray-100">
+                <div class="flex items-start justify-between gap-4 mb-3">
+                    <div>
+                        <p id="gallery-album-title" class="text-xs font-bold uppercase tracking-wider text-moss mb-0.5"></p>
+                        <p id="gallery-modal-caption" class="text-sm sm:text-base font-semibold text-gray-800"></p>
+                    </div>
+                    <span id="gallery-counter"
+                        class="shrink-0 px-3 py-1 rounded-full bg-forest-50 border border-forest-100 text-moss text-xs font-bold">1 / 1</span>
+                </div>
+                <div id="gallery-thumbs" class="flex gap-2 overflow-x-auto pb-1 no-scrollbar"></div>
             </div>
         </div>
     </div>
