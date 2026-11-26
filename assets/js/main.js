@@ -5,7 +5,34 @@
  * =========================================
  */
 
+// Konfigurasi status fitur event (ubah ke true untuk mengaktifkan kembali)
+const EVENT_CONFIG = {
+    registrationOpen: false,
+    autoShowRulesModal: false,
+};
+
+function applyRegistrationState() {
+    const isOpen = EVENT_CONFIG.registrationOpen;
+    const closedCard = document.getElementById('registration-closed-card');
+    const regTabs = document.getElementById('registration-tabs');
+    const regForms = document.getElementById('registration-forms');
+
+    if (closedCard) closedCard.classList.toggle('hidden', isOpen);
+    if (regTabs) regTabs.classList.toggle('hidden', !isOpen);
+    if (regForms) regForms.classList.toggle('hidden', !isOpen);
+
+    // Nonaktifkan seluruh input & tombol submit form pendaftaran secara programatis
+    document.querySelectorAll('#formPengunjung, #formPenampil').forEach(form => {
+        form.querySelectorAll('input, select, textarea, button').forEach(field => {
+            field.disabled = !isOpen;
+        });
+    });
+}
+
 document.addEventListener('DOMContentLoaded', function () {
+    // Terapkan status pendaftaran (buka/tutup)
+    applyRegistrationState();
+
     // Initialize Lucide icons
     lucide.createIcons();
 
@@ -22,7 +49,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function goToSlide(index) {
         slides.forEach(s => s.classList.remove('active'));
         dots.forEach(d => d.classList.remove('active'));
-        
+
         currentSlide = index;
         if (currentSlide >= slides.length) currentSlide = 0;
         if (currentSlide < 0) currentSlide = slides.length - 1;
@@ -96,7 +123,7 @@ document.addEventListener('DOMContentLoaded', function () {
     mobileMenuBtn.addEventListener('click', () => {
         mobileMenuOpen = !mobileMenuOpen;
         mobileMenu.classList.toggle('hidden', !mobileMenuOpen);
-        
+
         const icon = mobileMenuBtn.querySelector('[data-lucide]');
         icon.setAttribute('data-lucide', mobileMenuOpen ? 'x' : 'menu');
         lucide.createIcons();
@@ -158,10 +185,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 function updateCounter(currentTime) {
                     const elapsed = currentTime - startTime;
                     const progress = Math.min(elapsed / duration, 1);
-                    
+
                     // Easing function (ease-out-cubic)
                     const easedProgress = 1 - Math.pow(1 - progress, 3);
-                    
+
                     const current = Math.floor(start + (target - start) * easedProgress);
                     counter.textContent = current.toLocaleString('id-ID') + '+';
 
@@ -210,6 +237,13 @@ document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.web3form').forEach(form => {
         form.addEventListener('submit', function (e) {
             e.preventDefault();
+
+            if (!EVENT_CONFIG.registrationOpen) {
+                alert(currentLang === 'en'
+                    ? 'Registration is currently closed because the event has ended.'
+                    : 'Pendaftaran saat ini telah ditutup karena acara sudah selesai.');
+                return;
+            }
 
             if (!web3FormsAccessKey || web3FormsAccessKey === 'YOUR_ACCESS_KEY_HERE') {
                 alert('⚠️ PERHATIAN: Silakan masukkan Access Key Web3Forms terlebih dahulu!');
@@ -275,16 +309,18 @@ document.addEventListener('DOMContentLoaded', function () {
     // Kemitraan form — redirect to WhatsApp
     const formKemitraan = document.getElementById('formKemitraan');
     if (formKemitraan) {
-        formKemitraan.addEventListener('submit', function(e) {
+        formKemitraan.addEventListener('submit', function (e) {
             e.preventDefault();
-            
+
             const nama = formKemitraan.querySelector('[name="nama_mitra"]').value;
             const wa = formKemitraan.querySelector('[name="wa_mitra"]').value;
             const jenis = formKemitraan.querySelector('[name="jenis_mitra"]').value;
             const pesan = formKemitraan.querySelector('[name="pesan_mitra"]').value;
 
             if (!nama || !wa || !jenis) {
-                alert('Mohon lengkapi semua field yang wajib diisi.');
+                alert(currentLang === 'en'
+                    ? 'Please complete all required fields.'
+                    : 'Mohon lengkapi semua field yang wajib diisi.');
                 return;
             }
 
@@ -306,7 +342,7 @@ document.addEventListener('DOMContentLoaded', function () {
             // Replace with actual WhatsApp number
             const phone = '6282156929275';
             const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
-            window.open(url, '_blank');
+            window.open(url, '_blank', 'noopener,noreferrer');
         });
     }
 
@@ -334,7 +370,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const leaf = document.createElement('div');
         leaf.classList.add('leaf-particle');
-        
+
         const size = Math.random() * 14 + 10;
         const left = Math.random() * 100;
         const duration = Math.random() * 10 + 14;
@@ -346,7 +382,7 @@ document.addEventListener('DOMContentLoaded', function () {
         leaf.style.left = `${left}%`;
         leaf.style.animationDuration = `${duration}s`;
         leaf.style.animationDelay = `${delay}s`;
-        
+
         // SVG leaf shape
         leaf.innerHTML = `<svg viewBox="0 0 24 24" fill="${color}" opacity="0.45">
             <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/>
@@ -451,7 +487,7 @@ function openWhatsApp(type) {
         'sponsor_gold': 'Sponsor Gold',
         'donatur': 'Donatur'
     };
-    
+
     let message = `Halo, saya tertarik menjadi *${labels[type] || type}* untuk event *Harmoni Budaya Kaili 2026* 🌿\n\n`;
     message += `Mohon informasi lebih lanjut mengenai paket kemitraan.\n\nTerima kasih! 🙏`;
 
@@ -494,6 +530,225 @@ function closeRulesModal() {
     }
 }
 
+// Data Album Foto Dokumentasi (tambahkan foto baru per kegiatan di array `photos`)
+const GALLERY_ALBUMS = {
+    musik_tari: {
+        title_key: 'dok_photo1_cap',
+        photos: [
+            {
+                src: 'assets/images/banner1.jpeg',
+                caption_id: 'Pertunjukan musik tradisional Lalove dan Gimba di atas panggung',
+                caption_en: 'Traditional Lalove and Gimba music performance on stage'
+            },
+            {
+                src: 'assets/images/banner5.JPG',
+                caption_id: 'Kolaborasi musisi tradisi dan penari Kaili',
+                caption_en: 'Collaboration of traditional Kaili musicians and dancers'
+            },
+            {
+                src: 'assets/images/tentang-2.jpg',
+                caption_id: 'Kemeriahan panggung seni rakyat Harmoni Budaya Kaili',
+                caption_en: 'Lively folk art stage at Harmoni Budaya Kaili'
+            }
+        ]
+    },
+    panggung_utama: {
+        title_key: 'dok_photo2_cap',
+        photos: [
+            {
+                src: 'assets/images/banner5.JPG',
+                caption_id: 'Penampilan grup musik tradisional di panggung utama',
+                caption_en: 'Traditional music ensemble performing on the main stage'
+            },
+            {
+                src: 'assets/images/banner1.jpeg',
+                caption_id: 'Alunan nada tradisi mengiringi pembukaan acara',
+                caption_en: 'Traditional melodies accompanying the opening ceremony'
+            }
+        ]
+    },
+    tanam_pohon: {
+        title_key: 'dok_photo3_cap',
+        photos: [
+            {
+                src: 'assets/images/banner4.png',
+                caption_id: 'Aksi penanaman bibit pohon memperingati Hari Pohon Sedunia',
+                caption_en: 'Tree planting action commemorating World Tree Day'
+            },
+            {
+                src: 'assets/images/banner2.jpg',
+                caption_id: 'Kelestarian alam Matantimali yang dijaga bersama komunitas',
+                caption_en: 'Natural beauty of Matantimali preserved together with the community'
+            }
+        ]
+    },
+    kerajinan: {
+        title_key: 'dok_photo4_cap',
+        photos: [
+            {
+                src: 'assets/images/banner3.png',
+                caption_id: 'Ragam kerajinan tangan dan wastra tradisional Kaili',
+                caption_en: 'Various traditional Kaili handicrafts and woven textiles'
+            },
+            {
+                src: 'assets/images/tentang-1.png',
+                caption_id: 'Pesona busana adat masyarakat Kaili',
+                caption_en: 'Charm of traditional Kaili community attire'
+            }
+        ]
+    },
+    masyarakat: {
+        title_key: 'dok_photo5_cap',
+        photos: [
+            {
+                src: 'assets/images/tentang-1.png',
+                caption_id: 'Kebersamaan tokoh adat dan masyarakat Kaili',
+                caption_en: 'Togetherness of traditional leaders and the Kaili community'
+            },
+            {
+                src: 'assets/images/yayasan-banner.jpeg',
+                caption_id: 'Tim Yayasan Bulava Nusantara Permai bersama masyarakat lokal',
+                caption_en: 'Bulava Nusantara Permai Foundation team with local residents'
+            }
+        ]
+    },
+    matantimali: {
+        title_key: 'dok_photo6_cap',
+        photos: [
+            {
+                src: 'assets/images/tentang-2.jpg',
+                caption_id: 'Suasana perayaan budaya berlatar alam Matantimali',
+                caption_en: 'Cultural celebration atmosphere set against Matantimali nature'
+            },
+            {
+                src: 'assets/images/banner2.jpg',
+                caption_id: 'Panorama hijau Sulawesi Tengah di kawasan acara',
+                caption_en: 'Green panorama of Central Sulawesi around the event venue'
+            }
+        ]
+    }
+};
+
+let activeGalleryAlbum = null;
+let activeGalleryIndex = 0;
+
+function renderGallerySlide() {
+    if (!activeGalleryAlbum) return;
+    const album = GALLERY_ALBUMS[activeGalleryAlbum];
+    if (!album || !album.photos.length) return;
+
+    const total = album.photos.length;
+    if (activeGalleryIndex >= total) activeGalleryIndex = 0;
+    if (activeGalleryIndex < 0) activeGalleryIndex = total - 1;
+
+    const photo = album.photos[activeGalleryIndex];
+    const img = document.getElementById('gallery-modal-img');
+    const albumTitleEl = document.getElementById('gallery-album-title');
+    const capEl = document.getElementById('gallery-modal-caption');
+    const counterEl = document.getElementById('gallery-counter');
+    const prevBtn = document.getElementById('gallery-prev');
+    const nextBtn = document.getElementById('gallery-next');
+    const thumbsEl = document.getElementById('gallery-thumbs');
+
+    const albumTitle = (translations[currentLang] && translations[currentLang][album.title_key]) || '';
+    const caption = currentLang === 'en' ? (photo.caption_en || photo.caption_id) : photo.caption_id;
+
+    if (img) {
+        img.src = photo.src;
+        img.alt = caption || albumTitle;
+    }
+    if (albumTitleEl) albumTitleEl.textContent = albumTitle;
+    if (capEl) capEl.textContent = caption;
+    if (counterEl) counterEl.textContent = `${activeGalleryIndex + 1} / ${total}`;
+
+    if (prevBtn) prevBtn.classList.toggle('hidden', total <= 1);
+    if (nextBtn) nextBtn.classList.toggle('hidden', total <= 1);
+
+    if (thumbsEl) {
+        thumbsEl.classList.toggle('hidden', total <= 1);
+        thumbsEl.innerHTML = album.photos.map((p, idx) => `
+            <button type="button" onclick="goToGallerySlide(${idx})"
+                class="relative w-16 h-12 rounded-xl overflow-hidden flex-shrink-0 border-2 transition-all ${idx === activeGalleryIndex ? 'border-leaf ring-2 ring-leaf/30 scale-105' : 'border-transparent opacity-60 hover:opacity-100'}">
+                <img src="${p.src}" alt="" class="w-full h-full object-cover">
+            </button>
+        `).join('');
+    }
+}
+
+// Open Gallery Lightbox Modal by Album ID
+function openGalleryAlbum(albumId, startIndex = 0) {
+    const modal = document.getElementById('gallery-modal');
+    if (!modal || !GALLERY_ALBUMS[albumId]) return;
+
+    activeGalleryAlbum = albumId;
+    activeGalleryIndex = startIndex;
+    renderGallerySlide();
+
+    modal.classList.add('show');
+    document.body.style.overflow = 'hidden';
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+function nextGallerySlide() {
+    if (!activeGalleryAlbum) return;
+    activeGalleryIndex++;
+    renderGallerySlide();
+}
+
+function prevGallerySlide() {
+    if (!activeGalleryAlbum) return;
+    activeGalleryIndex--;
+    renderGallerySlide();
+}
+
+function goToGallerySlide(index) {
+    if (!activeGalleryAlbum) return;
+    activeGalleryIndex = index;
+    renderGallerySlide();
+}
+
+// Close Gallery Lightbox Modal
+function closeGalleryModal() {
+    const modal = document.getElementById('gallery-modal');
+    if (modal) {
+        modal.classList.remove('show');
+        document.body.style.overflow = '';
+        activeGalleryAlbum = null;
+    }
+}
+
+// Play YouTube Embed (Facade click-to-play, fallback ke tab YouTube jika dibuka via file://)
+function playYouTubeEmbed(el) {
+    const videoId = el.dataset.ytId;
+    const start = el.dataset.ytStart;
+    const watchUrl = el.dataset.ytUrl;
+    const title = el.dataset.ytTitle || 'YouTube Video';
+
+    if (!videoId) return;
+
+    // YouTube menolak embed (Error 153) jika dibuka langsung lewat file:// tanpa HTTP Referer
+    if (window.location.protocol === 'file:') {
+        window.open(watchUrl, '_blank', 'noopener');
+        return;
+    }
+
+    const params = new URLSearchParams({ autoplay: '1', rel: '0' });
+    if (start) params.set('start', start);
+
+    const iframe = document.createElement('iframe');
+    iframe.className = 'w-full h-full';
+    iframe.src = `https://www.youtube.com/embed/${videoId}?${params.toString()}`;
+    iframe.title = title;
+    iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+    iframe.allowFullscreen = true;
+
+    el.removeAttribute('onclick');
+    el.classList.remove('cursor-pointer');
+    el.innerHTML = '';
+    el.appendChild(iframe);
+}
+
 // ============================
 // SEARCH OVERLAY
 // ============================
@@ -511,6 +766,13 @@ const searchIndex = [
         title_id: 'Tentang Event, Etnik Kaili & Lokasi (Matantimali)',
         title_en: 'About the Event, Kaili Ethnic Group & Location (Matantimali)',
         keywords: 'tentang about event kaili ledo tara rai unde daa lokasi matantimali waktu wita tiket gratis free raego lalove workshop kuliner'
+    },
+    {
+        href: '#dokumentasi',
+        icon: 'camera',
+        title_id: 'Dokumentasi, Galeri Foto & Live Streaming YouTube',
+        title_en: 'Documentation, Photo Gallery & YouTube Live Stream Replay',
+        keywords: 'dokumentasi documentation galeri gallery foto photo video youtube live streaming recap kilas balik hari pertama kedua'
     },
     {
         href: '#yayasan',
@@ -581,7 +843,11 @@ function renderSearchResults(query) {
         const emptyText = currentLang === 'en'
             ? `No results found for "${query}"`
             : `Tidak ditemukan hasil untuk "${query}"`;
-        resultsContainer.innerHTML = `<p class="text-sm text-gray-400 py-2 px-3">${emptyText}</p>`;
+        const p = document.createElement('p');
+        p.className = 'text-sm text-gray-400 py-2 px-3';
+        p.textContent = emptyText;
+        resultsContainer.innerHTML = '';
+        resultsContainer.appendChild(p);
         return;
     }
 
@@ -608,10 +874,10 @@ function renderSearchResults(query) {
 const translations = {
     id: {
         // Hero Slide 1
-        hero1_badge: '21 November - 22 November 2026 \u2014 Hari Pohon Sedunia',
+        hero1_badge: '21 November - 22 November 2026 - Hari Pohon Sedunia',
         hero1_title: 'Harmoni<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-green-300 to-emerald-400">Budaya Kaili</span>',
         hero1_desc: 'Merayakan keindahan budaya Kaili yang hidup berdampingan selaras dengan alam, dalam semangat melestarikan lingkungan hidup.',
-        hero1_cta1: 'Daftar Sekarang',
+        hero1_cta1: 'Lihat Dokumentasi',
         hero1_cta2: 'Pelajari Lebih Lanjut',
 
         // Hero Slide 2
@@ -622,12 +888,12 @@ const translations = {
         // Hero Slide 3
         hero3_badge: 'Seni & Kerajinan Tradisional',
         hero3_title: 'Warisan<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-yellow-400">Tak Ternilai</span>',
-        hero3_desc: 'Kulit kayu, tenun, dan ragam kerajinan tangan Kaili \u2014 karya seni yang lahir dari kearifan lokal dan material alam.',
+        hero3_desc: 'Kulit kayu, tenun, dan ragam kerajinan tangan Kaili - karya seni yang lahir dari kearifan lokal dan material alam.',
 
         // Hero Slide 4
         hero4_badge: 'Aksi Nyata untuk Bumi',
         hero4_title: 'Bersama<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-green-300 to-teal-400">Hijau Kembali</span>',
-        hero4_desc: 'Gerakan penanaman pohon dan pelestarian lingkungan \u2014 menyatukan komunitas untuk masa depan yang lebih hijau.',
+        hero4_desc: 'Gerakan penanaman pohon dan pelestarian lingkungan - menyatukan komunitas untuk masa depan yang lebih hijau.',
 
         // Hero Slide 5
         hero5_badge: 'Panggung Seni & Musik',
@@ -643,7 +909,7 @@ const translations = {
         tentang_subetnik_lain: '+6 lainnya',
         tentang_p1: 'Masyarakat Kaili merupakan bagian dari sekian banyak masyarakat yang terdapat di Nusantara yang memiliki adat istiadat tersendiri. Dalam penerapan kehidupan masyarakat Kaili banyak kebiasaan atau adat istiadat yang masih berlaku. Masyarakat lokal yang memiliki budaya dan nilai-nilai kearifan adalah aset yang harus dipertahankan. Masyarakat adat memiliki keaslian kehidupan sebagai orang yang berasal dari suatu kultur atau kelompok menghormati asal usul mereka. Masyarakat adat memiliki karakter yang membatasi diri dan mengidentikan diri mereka sebagai sebuah kelompok kecil yang memiliki otoritas dalam menempati sebuah wilayah tertentu.',
         tentang_p2: 'Budaya merupakan cara hidup yang berkembang dan dimiliki bersama oleh sebuah kelompok orang yang diwariskan dari generasi ke generasi. Budaya terbentuk dari banyak unsur termasuk sistim hidup, adat istiadat, bahasa, perkakas, pakaian, bangunan, dan karya seni. Bahasa alat komunikasi merupakan salah satu warisan budaya bagian yang tak terpisahkan dari manusia yang diwariskan secara genetis.',
-        tentang_p3: 'Demikian halnya dengan etnik Kaili adalah salah satu bagian dari suku di Nusantara yang mendiami sebagian besar wilayah Propinsi Sulawesi Tengah, tepatnya berada di wilayah Kota Palu. Etnik Kaili memiliki beberapa rumpun sub etnik yaitu <em class="font-semibold text-moss">Ledo, Tara, Rai, Ado, Ija, Unde, Inde, Taa, Daa, Doi, Rai, Lauje, Tialo, Uma, Moma, Tado, Edo, Baree</em>. Setiap sub etnis memiliki khas dalam seni budaya tradisinya. Ditandai dengan banyaknya kesenian Rakyat dari masing-masing subetnis dan upacara adat tradisinya yang berbeda.',
+        tentang_p3: 'Demikian halnya dengan etnik Kaili adalah salah satu bagian dari suku di Nusantara yang mendiami sebagian besar wilayah Propinsi Sulawesi Tengah, tepatnya berada di wilayah Kota Palu. Etnik Kaili memiliki beberapa rumpun sub etnik yaitu <em class="font-semibold text-moss">Ledo, Tara, Rai, Ado, Ija, Unde, Inde, Taa, Daa, Doi, Lauje, Tialo, Uma, Moma, Tado, Edo, Baree</em>. Setiap sub etnis memiliki khas dalam seni budaya tradisinya. Ditandai dengan banyaknya kesenian Rakyat dari masing-masing subetnis dan upacara adat tradisinya yang berbeda.',
         tentang_tanggal: 'Tanggal',
         tentang_tanggal_val: '21 November - 22 November 2026',
         tentang_lokasi: 'Lokasi',
@@ -662,6 +928,28 @@ const translations = {
         highlight3_title: 'Pameran & Kuliner',
         highlight3_desc: 'Pameran kerajinan tradisional dan kuliner khas Sulawesi Tengah yang menggugah selera.',
 
+        // Dokumentasi Section
+        dok_badge: 'Dokumentasi & Recap',
+        dok_title: 'Kilas Balik <span class="text-leaf">Harmoni Budaya Kaili</span>',
+        dok_desc: 'Saksikan kembali tayangan ulang siaran langsung dan momen terbaik perayaan budaya Kaili bersama alam di Matantimali.',
+        dok_video_heading: 'Tayangan Ulang Live Streaming',
+        dok_video_sub: 'Siaran langsung resmi Hari Pertama & Hari Kedua melalui YouTube',
+        dok_day1_badge: 'Hari Pertama - 21 Nov 2026',
+        dok_day1_title: 'Siaran Langsung Hari Pertama',
+        dok_day1_desc: 'Pembukaan festival, pertunjukan tari dan musik tradisional Kaili, serta rangkaian aksi pelestarian lingkungan.',
+        dok_day2_badge: 'Hari Kedua - 22 Nov 2026',
+        dok_day2_title: 'Siaran Langsung Hari Kedua',
+        dok_day2_desc: 'Puncak perayaan Harmoni Budaya Kaili 2026, panggung seni rakyat, pameran kerajinan, dan penutupan acara.',
+        dok_watch_yt: 'Tonton di YouTube',
+        dok_photo_heading: 'Galeri Foto Momen Acara',
+        dok_photo_sub: 'Klik foto untuk melihat tampilan penuh',
+        dok_photo1_cap: 'Pertunjukan Musik & Tarian Tradisional Kaili',
+        dok_photo2_cap: 'Alunan Lalove & Gimba di Panggung Utama',
+        dok_photo3_cap: 'Aksi Penanaman Pohon Hari Pohon Sedunia',
+        dok_photo4_cap: 'Pameran Kerajinan & Busana Adat Kaili',
+        dok_photo5_cap: 'Kebersamaan Masyarakat Adat Kaili',
+        dok_photo6_cap: 'Suasana Perayaan Budaya di Matantimali',
+
         // Yayasan Section
         yayasan_badge: 'Penyelenggara',
         yayasan_title: 'Yayasan <span class="text-leaf">Bulava Nusantara Permai</span>',
@@ -678,10 +966,16 @@ const translations = {
         daftar_badge: 'Formulir Pendaftaran',
         daftar_title: 'Bergabung <span class="text-leaf">Bersama Kami</span>',
         daftar_desc: 'Daftarkan diri Anda sebagai pengunjung atau penampil dalam event Harmoni Budaya Kaili 2026',
+        reg_closed_badge: 'Pendaftaran Ditutup',
+        reg_closed_title: 'Terima Kasih Telah Menjadi Bagian dari <span class="text-leaf">Harmoni Budaya Kaili 2026</span>',
+        reg_closed_desc: 'Rangkaian acara Harmoni Budaya Kaili 2026 telah selesai dilaksanakan. Formulir pendaftaran pengunjung dan penampil saat ini telah dinonaktifkan.',
+        reg_closed_info: 'Ikuti media sosial kami untuk dokumentasi kegiatan dan informasi event budaya berikutnya.',
+        reg_closed_cta_sosmed: 'Ikuti Media Sosial',
+        reg_closed_cta_yayasan: 'Tentang Yayasan',
         tab_pengunjung: 'Pengunjung',
         tab_penampil: 'Penampil',
         form_pengunjung_title: 'Pendaftaran Pengunjung',
-        form_pengunjung_sub: 'Gratis \u2014 Terbatas untuk 500 peserta',
+        form_pengunjung_sub: 'Gratis - Terbatas untuk 500 peserta',
         form_penampil_title: 'Pendaftaran Penampil',
         form_penampil_sub: 'Tampilkan bakat Anda di panggung Harmoni Budaya Kaili',
         label_nama: 'Nama Lengkap <span class="text-red-500">*</span>',
@@ -798,10 +1092,10 @@ const translations = {
     },
     en: {
         // Hero Slide 1
-        hero1_badge: 'November 21 - 22, 2026 \u2014 World Tree Day',
+        hero1_badge: 'November 21 - 22, 2026 - World Tree Day',
         hero1_title: 'Harmony of<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-green-300 to-emerald-400">Kaili Culture</span>',
         hero1_desc: 'Celebrating the beauty of Kaili culture living in harmony with nature, in the spirit of environmental preservation.',
-        hero1_cta1: 'Register Now',
+        hero1_cta1: 'View Documentation',
         hero1_cta2: 'Learn More',
 
         // Hero Slide 2
@@ -812,12 +1106,12 @@ const translations = {
         // Hero Slide 3
         hero3_badge: 'Traditional Arts & Crafts',
         hero3_title: 'Priceless<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-yellow-400">Heritage</span>',
-        hero3_desc: 'Bark cloth, woven textiles, and various Kaili handicrafts \u2014 artworks born from local wisdom and natural materials.',
+        hero3_desc: 'Bark cloth, woven textiles, and various Kaili handicrafts - artworks born from local wisdom and natural materials.',
 
         // Hero Slide 4
         hero4_badge: 'Real Action for the Earth',
         hero4_title: 'Together<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-green-300 to-teal-400">Going Green</span>',
-        hero4_desc: 'Tree planting movement and environmental preservation \u2014 uniting communities for a greener future.',
+        hero4_desc: 'Tree planting movement and environmental preservation - uniting communities for a greener future.',
 
         // Hero Slide 5
         hero5_badge: 'Art & Music Stage',
@@ -833,7 +1127,7 @@ const translations = {
         tentang_subetnik_lain: '+6 others',
         tentang_p1: 'The Kaili community is one of the many societies found across the Indonesian archipelago, possessing their own unique customs and traditions. In the daily life of the Kaili people, many customs and traditions are still practiced. The local community, with its culture and values of wisdom, is an asset that must be preserved. Indigenous peoples maintain the authenticity of their way of life as people originating from a particular culture or group, honoring their origins. They possess a character that defines and identifies them as a small group with authority over a specific territory.',
         tentang_p2: 'Culture is a way of life that develops and is shared by a group of people, passed down from generation to generation. Culture is formed from many elements, including living systems, customs, language, tools, clothing, architecture, and works of art. Language, as a communication tool, is one of the cultural heritage inseparable from humanity, passed down genetically.',
-        tentang_p3: 'Likewise, the Kaili ethnic group is one of the many tribes in the archipelago that inhabits most of the Central Sulawesi Province, specifically in the Palu City area. The Kaili have several sub-ethnic branches, namely: <em class="font-semibold text-moss">Ledo, Tara, Rai, Ado, Ija, Unde, Inde, Taa, Daa, Doi, Rai, Lauje, Tialo, Uma, Moma, Tado, Edo, Baree</em>. Each sub-ethnic group has its own distinctive characteristics in traditional cultural arts, marked by the abundance of folk arts and different traditional ceremonial rituals from each sub-ethnic group.',
+        tentang_p3: 'Likewise, the Kaili ethnic group is one of the many tribes in the archipelago that inhabits most of the Central Sulawesi Province, specifically in the Palu City area. The Kaili have several sub-ethnic branches, namely: <em class="font-semibold text-moss">Ledo, Tara, Rai, Ado, Ija, Unde, Inde, Taa, Daa, Doi, Lauje, Tialo, Uma, Moma, Tado, Edo, Baree</em>. Each sub-ethnic group has its own distinctive characteristics in traditional cultural arts, marked by the abundance of folk arts and different traditional ceremonial rituals from each sub-ethnic group.',
         tentang_tanggal: 'Date',
         tentang_tanggal_val: 'November 21 - 22, 2026',
         tentang_lokasi: 'Location',
@@ -852,6 +1146,28 @@ const translations = {
         highlight3_title: 'Exhibition & Culinary',
         highlight3_desc: 'Traditional craft exhibitions and authentic Central Sulawesi cuisine.',
 
+        // Dokumentasi Section
+        dok_badge: 'Documentation & Recap',
+        dok_title: 'Highlights of <span class="text-leaf">Harmoni Budaya Kaili</span>',
+        dok_desc: 'Rewatch the official live stream replays and memorable moments from our cultural and environmental celebration in Matantimali.',
+        dok_video_heading: 'Live Stream Replays',
+        dok_video_sub: 'Official Day 1 & Day 2 live broadcasts on YouTube',
+        dok_day1_badge: 'Day 1 - Nov 21, 2026',
+        dok_day1_title: 'Day 1 Live Stream',
+        dok_day1_desc: 'Festival opening, traditional Kaili dance and music performances, and environmental preservation activities.',
+        dok_day2_badge: 'Day 2 - Nov 22, 2026',
+        dok_day2_title: 'Day 2 Live Stream',
+        dok_day2_desc: 'Grand celebration of Harmoni Budaya Kaili 2026, folk art stage, handicraft exhibition, and closing ceremony.',
+        dok_watch_yt: 'Watch on YouTube',
+        dok_photo_heading: 'Event Photo Gallery',
+        dok_photo_sub: 'Click any photo to view full size',
+        dok_photo1_cap: 'Traditional Kaili Music & Dance Performance',
+        dok_photo2_cap: 'Lalove & Gimba Melodies on the Main Stage',
+        dok_photo3_cap: 'World Tree Day Tree Planting Action',
+        dok_photo4_cap: 'Kaili Handicrafts & Traditional Attire Exhibition',
+        dok_photo5_cap: 'Togetherness of the Kaili Indigenous Community',
+        dok_photo6_cap: 'Cultural Celebration Atmosphere in Matantimali',
+
         // Yayasan Section
         yayasan_badge: 'Organizer',
         yayasan_title: '<span class="text-leaf">Bulava Nusantara Permai</span> Foundation',
@@ -868,10 +1184,16 @@ const translations = {
         daftar_badge: 'Registration Form',
         daftar_title: 'Join <span class="text-leaf">Us Today</span>',
         daftar_desc: 'Register yourself as a visitor or performer at the Harmoni Budaya Kaili 2026 event',
+        reg_closed_badge: 'Registration Closed',
+        reg_closed_title: 'Thank You for Being Part of <span class="text-leaf">Harmoni Budaya Kaili 2026</span>',
+        reg_closed_desc: 'The Harmoni Budaya Kaili 2026 event has concluded. Visitor and performer registration forms are currently closed.',
+        reg_closed_info: 'Follow our social media for event documentation and updates on upcoming cultural events.',
+        reg_closed_cta_sosmed: 'Follow Social Media',
+        reg_closed_cta_yayasan: 'About Foundation',
         tab_pengunjung: 'Visitor',
         tab_penampil: 'Performer',
         form_pengunjung_title: 'Visitor Registration',
-        form_pengunjung_sub: 'Free \u2014 Limited to 500 attendees',
+        form_pengunjung_sub: 'Free - Limited to 500 attendees',
         form_penampil_title: 'Performer Registration',
         form_penampil_sub: 'Showcase your talent on the Harmoni Budaya Kaili stage',
         label_nama: 'Full Name <span class="text-red-500">*</span>',
@@ -1032,7 +1354,7 @@ function setLanguage(lang) {
 }
 
 // Initialize language
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     // Bind desktop lang buttons
     document.querySelectorAll('.lang-btn').forEach(btn => {
         btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
@@ -1064,13 +1386,39 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Close search & modals on Escape
+    // Close search & modals on Escape + navigate gallery album with Arrow keys
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
             closeSearch();
             closeModal();
             closeRulesModal();
+            closeGalleryModal();
+        } else if (activeGalleryAlbum) {
+            if (e.key === 'ArrowRight') nextGallerySlide();
+            else if (e.key === 'ArrowLeft') prevGallerySlide();
         }
+    });
+
+    // Touch swipe support for Gallery Lightbox
+    const galleryStage = document.getElementById('gallery-stage');
+    if (galleryStage) {
+        let gTouchStartX = 0;
+        galleryStage.addEventListener('touchstart', (e) => {
+            gTouchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        galleryStage.addEventListener('touchend', (e) => {
+            const diff = gTouchStartX - e.changedTouches[0].screenX;
+            if (Math.abs(diff) > 40) {
+                if (diff > 0) nextGallerySlide();
+                else prevGallerySlide();
+            }
+        }, { passive: true });
+    }
+
+    // Sinkronkan jumlah foto pada badge tiap kartu album
+    document.querySelectorAll('[data-album-count]').forEach(el => {
+        const album = GALLERY_ALBUMS[el.dataset.albumCount];
+        if (album) el.textContent = album.photos.length;
     });
 
     // Set initial language (if saved)
@@ -1078,8 +1426,10 @@ document.addEventListener('DOMContentLoaded', function() {
         setLanguage(currentLang);
     }
 
-    // Automatically show Event Rules Announcement Pop-up shortly after page load
-    setTimeout(() => {
-        openRulesModal();
-    }, 600);
+    // Auto-show Event Rules modal only if enabled in EVENT_CONFIG
+    if (EVENT_CONFIG.autoShowRulesModal) {
+        setTimeout(() => {
+            openRulesModal();
+        }, 600);
+    }
 });
