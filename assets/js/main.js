@@ -536,19 +536,29 @@ const GALLERY_ALBUMS = {
         title_key: 'dok_photo1_cap',
         photos: [
             {
-                src: 'assets/images/banner1.jpeg',
-                caption_id: 'Pertunjukan musik tradisional Lalove dan Gimba di atas panggung',
-                caption_en: 'Traditional Lalove and Gimba music performance on stage'
+                src: 'assets/images/galeri/album1-1.jpg',
+                caption_id: 'Ansambel alat musik tiup bambu dan tabuh gimba mengiringi panggung budaya',
+                caption_en: 'Traditional bamboo wind instruments and gimba drum ensemble accompanying the cultural stage'
             },
             {
-                src: 'assets/images/banner5.JPG',
-                caption_id: 'Kolaborasi musisi tradisi dan penari Kaili',
-                caption_en: 'Collaboration of traditional Kaili musicians and dancers'
+                src: 'assets/images/galeri/album1-2.jpg',
+                caption_id: 'Tarian adat Kaili di atas panggung bambu berlatar malam Matantimali',
+                caption_en: 'Traditional Kaili dance on the bamboo stage against the Matantimali night sky'
             },
             {
-                src: 'assets/images/tentang-2.jpg',
-                caption_id: 'Kemeriahan panggung seni rakyat Harmoni Budaya Kaili',
-                caption_en: 'Lively folk art stage at Harmoni Budaya Kaili'
+                src: 'assets/images/galeri/album1-3.jpg',
+                caption_id: 'Prosesi penari berbusana kreasi alam membawa tunas pohon pelestarian',
+                caption_en: 'Procession of dancers in nature-inspired attire carrying tree saplings'
+            },
+            {
+                src: 'assets/images/galeri/album1-4.jpg',
+                caption_id: 'Kolaborasi penari lintas generasi dalam balutan busana bertema flora Nusantara',
+                caption_en: 'Cross-generational dancers in Nusantara flora-themed traditional attire'
+            },
+            {
+                src: 'assets/images/galeri/album1-5.jpg',
+                caption_id: 'Gerak anggun penari tradisional Kaili dalam balutan busana kulit kayu dan adat',
+                caption_en: 'Graceful movements of Kaili dancers wearing bark cloth and traditional attire'
             }
         ]
     },
@@ -556,14 +566,29 @@ const GALLERY_ALBUMS = {
         title_key: 'dok_photo2_cap',
         photos: [
             {
-                src: 'assets/images/banner5.JPG',
-                caption_id: 'Penampilan grup musik tradisional di panggung utama',
-                caption_en: 'Traditional music ensemble performing on the main stage'
+                src: 'assets/images/galeri/album2-1.jpg',
+                caption_id: 'Penampilan petikan kecapi tradisional Kaili yang syahdu di panggung utama',
+                caption_en: 'Soulful performance of traditional Kaili string instrument on the main stage'
             },
             {
-                src: 'assets/images/banner1.jpeg',
-                caption_id: 'Alunan nada tradisi mengiringi pembukaan acara',
-                caption_en: 'Traditional melodies accompanying the opening ceremony'
+                src: 'assets/images/galeri/album2-2.jpg',
+                caption_id: 'Tabuhan gendang gimba dan gong tradisional menghidupkan irama panggung',
+                caption_en: 'Rhythmic beats of traditional gimba drums and gongs energizing the stage'
+            },
+            {
+                src: 'assets/images/galeri/album2-3.jpg',
+                caption_id: 'Kolaborasi musisi muda memainkan instrumen perkusi bambu dan petik tradisional',
+                caption_en: 'Young musicians collaborating on traditional bamboo percussion and string instruments'
+            },
+            {
+                src: 'assets/images/galeri/album2-4.jpg',
+                caption_id: 'Alunan seruling bambu lalove yang menggema di keheningan malam Matantimali',
+                caption_en: 'Melodies of the lalove bamboo flute resonating through the Matantimali night'
+            },
+            {
+                src: 'assets/images/galeri/album2-5.jpg',
+                caption_id: 'Para maestro dan tetua adat memainkan instrumen tiup tradisional secara harmonis',
+                caption_en: 'Traditional elders and maestros playing wind instruments in harmony'
             }
         ]
     },
@@ -571,14 +596,29 @@ const GALLERY_ALBUMS = {
         title_key: 'dok_photo3_cap',
         photos: [
             {
-                src: 'assets/images/banner4.png',
-                caption_id: 'Aksi penanaman bibit pohon memperingati Hari Pohon Sedunia',
-                caption_en: 'Tree planting action commemorating World Tree Day'
+                src: 'assets/images/galeri/album3-1.jpg',
+                caption_id: 'Penyerahan simbolis bibit pohon bersama masyarakat dan aparat setempat',
+                caption_en: 'Symbolic handover of tree saplings with the local community and authorities'
             },
             {
-                src: 'assets/images/banner2.jpg',
-                caption_id: 'Kelestarian alam Matantimali yang dijaga bersama komunitas',
-                caption_en: 'Natural beauty of Matantimali preserved together with the community'
+                src: 'assets/images/galeri/album3-2.jpg',
+                caption_id: 'Semangat kolaborasi menjaga kelestarian hutan pegunungan Matantimali',
+                caption_en: 'Spirit of collaboration in preserving the Matantimali mountain forest'
+            },
+            {
+                src: 'assets/images/galeri/album3-3.jpg',
+                caption_id: 'Penanaman bibit pohon di kawasan puncak berselimut kabut pagi',
+                caption_en: 'Planting tree saplings on the misty mountain ridge in the morning'
+            },
+            {
+                src: 'assets/images/galeri/album3-4.jpg',
+                caption_id: 'Aksi nyata generasi muda menanam tunas hijau demi masa depan bumi',
+                caption_en: 'Young generation planting green saplings for the future of the earth'
+            },
+            {
+                src: 'assets/images/galeri/album3-5.jpg',
+                caption_id: 'Edukasi cinta lingkungan sejak dini pada peringatan Hari Pohon Sedunia',
+                caption_en: 'Early environmental awareness for children on World Tree Day'
             }
         ]
     },
@@ -586,14 +626,29 @@ const GALLERY_ALBUMS = {
         title_key: 'dok_photo4_cap',
         photos: [
             {
-                src: 'assets/images/banner3.png',
-                caption_id: 'Ragam kerajinan tangan dan wastra tradisional Kaili',
-                caption_en: 'Various traditional Kaili handicrafts and woven textiles'
+                src: 'assets/images/galeri/album4-1.jpg',
+                caption_id: 'Pameran anyaman bambu, gasing kayu, seruling lalove, dan parang adat Kaili',
+                caption_en: 'Exhibition of woven bamboo crafts, wooden spinning tops, lalove flutes, and traditional Kaili blades'
             },
             {
-                src: 'assets/images/tentang-1.png',
-                caption_id: 'Pesona busana adat masyarakat Kaili',
-                caption_en: 'Charm of traditional Kaili community attire'
+                src: 'assets/images/galeri/album4-2.jpg',
+                caption_id: 'Prosesi ritual adat di panggung bambu dalam balutan busana kulit kayu (kumpe)',
+                caption_en: 'Traditional ritual procession on the bamboo stage wearing bark cloth (kumpe) attire'
+            },
+            {
+                src: 'assets/images/galeri/album4-3.jpg',
+                caption_id: 'Keindahan wastra kulit kayu bermotif tradisional khas masyarakat Kaili',
+                caption_en: 'Beauty of traditional patterned bark cloth textile of the Kaili people'
+            },
+            {
+                src: 'assets/images/galeri/album4-4.jpg',
+                caption_id: 'Pesona busana adat hitam berhias manik-manik dan sulaman keemasan',
+                caption_en: 'Charm of black traditional Kaili attire adorned with beads and golden trim'
+            },
+            {
+                src: 'assets/images/galeri/album4-5.jpg',
+                caption_id: 'Instrumen tabuh gimba kulit dan seruling tiup hasil kerajinan tangan lokal',
+                caption_en: 'Handcrafted leather gimba drum and bamboo flutes made by local artisans'
             }
         ]
     },
@@ -601,14 +656,29 @@ const GALLERY_ALBUMS = {
         title_key: 'dok_photo5_cap',
         photos: [
             {
-                src: 'assets/images/tentang-1.png',
-                caption_id: 'Kebersamaan tokoh adat dan masyarakat Kaili',
-                caption_en: 'Togetherness of traditional leaders and the Kaili community'
+                src: 'assets/images/galeri/album5-1.jpg',
+                caption_id: 'Kebersamaan para penampil, pemusik adat, dan penonton berlatar gemerlap Kota Palu',
+                caption_en: 'Togetherness of performers, traditional musicians, and audiences overlooking Palu City lights'
             },
             {
-                src: 'assets/images/yayasan-banner.jpeg',
-                caption_id: 'Tim Yayasan Bulava Nusantara Permai bersama masyarakat lokal',
-                caption_en: 'Bulava Nusantara Permai Foundation team with local residents'
+                src: 'assets/images/galeri/album5-2.jpg',
+                caption_id: 'Antusiasme masyarakat menyaksikan panggung seni budaya di alam terbuka',
+                caption_en: 'Community enthusiasm watching cultural performances in the open air'
+            },
+            {
+                src: 'assets/images/galeri/album5-3.jpg',
+                caption_id: 'Penonton duduk lesehan menikmati pertunjukan seni berlatar lembah Palu',
+                caption_en: 'Audience seated together enjoying performing arts overlooking the Palu valley'
+            },
+            {
+                src: 'assets/images/galeri/album5-4.jpg',
+                caption_id: 'Sinergi panitia bersama aparat TNI dan Polri dalam mendukung kelancaran acara',
+                caption_en: 'Synergy between organizers, TNI, and Polri officers supporting the event'
+            },
+            {
+                src: 'assets/images/galeri/album5-5.jpg',
+                caption_id: 'Sesi diskusi dan workshop budaya bersama narasumber serta peserta di Matantimali',
+                caption_en: 'Cultural workshop and discussion session with speakers and participants in Matantimali'
             }
         ]
     },
@@ -616,14 +686,29 @@ const GALLERY_ALBUMS = {
         title_key: 'dok_photo6_cap',
         photos: [
             {
-                src: 'assets/images/tentang-2.jpg',
-                caption_id: 'Suasana perayaan budaya berlatar alam Matantimali',
-                caption_en: 'Cultural celebration atmosphere set against Matantimali nature'
+                src: 'assets/images/galeri/album6-1.jpg',
+                caption_id: 'Foto bersama pengisi acara dan tim pelaksana di gerbang panggung bambu',
+                caption_en: 'Group photo of performers and event team under the bamboo stage arch'
             },
             {
-                src: 'assets/images/banner2.jpg',
-                caption_id: 'Panorama hijau Sulawesi Tengah di kawasan acara',
-                caption_en: 'Green panorama of Central Sulawesi around the event venue'
+                src: 'assets/images/galeri/album6-2.jpg',
+                caption_id: 'Ekspresi penuh penghayatan seniman tradisi di panggung malam Matantimali',
+                caption_en: 'Expressive performance by a traditional artist on the Matantimali night stage'
+            },
+            {
+                src: 'assets/images/galeri/album6-3.jpg',
+                caption_id: 'Pertunjukan seni gerak kontemporer berpadu tata cahaya artistik bambu',
+                caption_en: 'Contemporary movement art combined with artistic bamboo stage lighting'
+            },
+            {
+                src: 'assets/images/galeri/album6-4.jpg',
+                caption_id: 'Kehangatan para tetua dan grup musik tradisi usai tampil di panggung utama',
+                caption_en: 'Warmth of traditional elders and music ensemble after performing on the main stage'
+            },
+            {
+                src: 'assets/images/galeri/album6-5.jpg',
+                caption_id: 'Momen kebersamaan seluruh panitia, penampil, dan pendukung Harmoni Budaya Kaili 2026',
+                caption_en: 'Togetherness moment of all organizers, performers, and supporters of Harmoni Budaya Kaili 2026'
             }
         ]
     }
@@ -669,7 +754,7 @@ function renderGallerySlide() {
         thumbsEl.innerHTML = album.photos.map((p, idx) => `
             <button type="button" onclick="goToGallerySlide(${idx})"
                 class="relative w-16 h-12 rounded-xl overflow-hidden flex-shrink-0 border-2 transition-all ${idx === activeGalleryIndex ? 'border-leaf ring-2 ring-leaf/30 scale-105' : 'border-transparent opacity-60 hover:opacity-100'}">
-                <img src="${p.src}" alt="" class="w-full h-full object-cover">
+                <img src="${p.src}" alt="" loading="lazy" decoding="async" class="w-full h-full object-cover">
             </button>
         `).join('');
     }
@@ -770,9 +855,9 @@ const searchIndex = [
     {
         href: '#dokumentasi',
         icon: 'camera',
-        title_id: 'Dokumentasi, Galeri Foto & Live Streaming YouTube',
-        title_en: 'Documentation, Photo Gallery & YouTube Live Stream Replay',
-        keywords: 'dokumentasi documentation galeri gallery foto photo video youtube live streaming recap kilas balik hari pertama kedua'
+        title_id: 'Dokumentasi, Video Highlight, Galeri Foto & Live Streaming YouTube',
+        title_en: 'Documentation, Highlight Video, Photo Gallery & YouTube Live Stream',
+        keywords: 'dokumentasi documentation highlight highlights aftermovie official galeri gallery foto photo video youtube live streaming recap kilas balik hari pertama kedua'
     },
     {
         href: '#yayasan',
@@ -931,7 +1016,13 @@ const translations = {
         // Dokumentasi Section
         dok_badge: 'Dokumentasi & Recap',
         dok_title: 'Kilas Balik <span class="text-leaf">Harmoni Budaya Kaili</span>',
-        dok_desc: 'Saksikan kembali tayangan ulang siaran langsung dan momen terbaik perayaan budaya Kaili bersama alam di Matantimali.',
+        dok_desc: 'Saksikan kembali video highlight resmi, tayangan ulang siaran langsung, dan momen terbaik perayaan budaya Kaili bersama alam di Matantimali.',
+        dok_hl_heading: 'Video Highlight Resmi',
+        dok_hl_sub: 'Rangkuman momen terbaik perayaan Harmoni Budaya Kaili 2026 di Matantimali',
+        dok_hl_badge: 'Official Highlight',
+        dok_hl_title: 'Official Highlight Harmoni Budaya Kaili 2026',
+        dok_hl_desc: 'Saksikan rangkuman kemeriahan panggung seni tradisi Kaili, alunan musik lalove dan gimba, pameran kerajinan, hingga aksi penanaman pohon bersama masyarakat di puncak Matantimali.',
+        dok_hl_play_btn: 'Putar Video Highlight',
         dok_video_heading: 'Tayangan Ulang Live Streaming',
         dok_video_sub: 'Siaran langsung resmi Hari Pertama & Hari Kedua melalui YouTube',
         dok_day1_badge: 'Hari Pertama - 21 Nov 2026',
@@ -1149,7 +1240,13 @@ const translations = {
         // Dokumentasi Section
         dok_badge: 'Documentation & Recap',
         dok_title: 'Highlights of <span class="text-leaf">Harmoni Budaya Kaili</span>',
-        dok_desc: 'Rewatch the official live stream replays and memorable moments from our cultural and environmental celebration in Matantimali.',
+        dok_desc: 'Rewatch the official highlight video, live stream replays, and memorable moments from our cultural and environmental celebration in Matantimali.',
+        dok_hl_heading: 'Official Highlight Video',
+        dok_hl_sub: 'Recap of the best moments from Harmoni Budaya Kaili 2026 in Matantimali',
+        dok_hl_badge: 'Official Highlight',
+        dok_hl_title: 'Official Highlight Harmoni Budaya Kaili 2026',
+        dok_hl_desc: 'Watch the highlights of traditional Kaili performing arts, lalove and gimba melodies, handicraft exhibitions, and community tree planting at Matantimali peak.',
+        dok_hl_play_btn: 'Play Highlight Video',
         dok_video_heading: 'Live Stream Replays',
         dok_video_sub: 'Official Day 1 & Day 2 live broadcasts on YouTube',
         dok_day1_badge: 'Day 1 - Nov 21, 2026',
