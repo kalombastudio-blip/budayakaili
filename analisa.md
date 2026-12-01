@@ -26,12 +26,13 @@ Fungsi utama: informasi event, pendaftaran pengunjung & penampil, ajuan kemitraa
 ### Struktur file
 ```
 budayakaili/
-├─ index.html              (~1579 baris, semua section + modal)
+├─ index.html              (~2052 baris, semua section + modal)
 ├─ analisa.md              (dokumen ini)
 └─ assets/
-   ├─ css/style.css        (~390 baris, style custom)
-   ├─ js/main.js           (~1085 baris, semua logika + kamus terjemahan)
-   └─ images/              banner1-5, tentang-1/2, logo-harmoni, logo-yayasan, kebudayaan, yayasan-banner
+   ├─ css/style.css        (~395 baris, style custom)
+   ├─ js/main.js           (~1520 baris, semua logika + kamus terjemahan)
+   └─ images/              banner1-5, PIT_5945, DSC08156, logo-harmoni, logo-yayasan, kebudayaan, yayasan-banner
+      └─ galeri/           khusus foto dokumentasi (album1-1.jpg s/d album6-5.jpg, 6 album × 5 foto)
 ```
 
 ## 3. Struktur Halaman (urutan di index.html)
@@ -39,7 +40,7 @@ budayakaili/
 2. **Navbar** `#navbar` (fixed, transparan → putih blur saat scroll >80px). Menu: Beranda, Tentang, Dokumentasi, Yayasan, Pendaftaran, Kemitraan; tombol search `#search-btn`, tombol tata tertib `openRulesModal()`, toggle bahasa ID/EN (desktop `.lang-btn`, mobile `.lang-btn-mobile`), menu mobile `#mobile-menu`
 3. **`#beranda`** Hero slider 5 slide (`.hero-slide[data-slide]`, dots `.slider-dot[data-dot]`, auto 5 detik, swipe touch). Hanya slide 1 punya CTA (`#dokumentasi` & `#tentang`)
 4. **`#tentang`** Tentang event: zigzag teks+gambar, badge sub-etnik, 4 kartu info (tanggal, lokasi, waktu, tiket), 3 highlight (Pertunjukan Seni, Aksi Lingkungan, Pameran & Kuliner)
-5. **`#dokumentasi`** Dokumentasi & Recap: 2 facade YouTube Live Streaming (Hari 1: `QItoAK2d3fs`, Hari 2: `acCMOSTiqSM?start=3760`) + 6 kartu album foto dengan slide lightbox `#gallery-modal` (data album dikelola di `GALLERY_ALBUMS` pada `main.js`)
+5. **`#dokumentasi`** Dokumentasi & Recap: 1 featured facade YouTube Highlight (`w_fZfWyJN4k`) + 2 facade YouTube Live Streaming (Hari 1: `QItoAK2d3fs`, Hari 2: `acCMOSTiqSM?start=3760`) + 6 kartu album foto dengan slide lightbox `#gallery-modal` (data album dikelola di `GALLERY_ALBUMS` pada `main.js`)
 6. **`#yayasan`** Profil yayasan, statistik counter (`.counter[data-target]`), 3 nilai
 7. **`#pendaftaran`** Tab form `.form-tab[data-tab]` → panel `#form-pengunjung` / `#form-penampil` (saat ini digantikan `#registration-closed-card` karena `EVENT_CONFIG.registrationOpen = false`)
 8. **`#kemitraan`** (section gelap) 3 tier (Platinum, Gold, Donatur) + form `#formKemitraan`
@@ -120,7 +121,7 @@ Fungsi global: `openWhatsApp(type)`, `showModal(msg)`, `closeModal()`, `openRule
 - Pesan validasi kemitraan masih hardcode bahasa Indonesia (belum bilingual).
 
 ## 8. SEO / Meta
-- `<html lang="id">`, title, description, keywords, author, `robots` (`index, follow`), `canonical` (`https://budayakaili.indevs.in/`), favicon (`logo-yayasan.png`), Open Graph, Twitter Card, serta JSON-LD (`Organization`, `Event`, 2 `VideoObject`).
+- `<html lang="id">`, title, description, keywords, author, `robots` (`index, follow`), `canonical` (`https://budayakaili.indevs.in/`), favicon (`logo-yayasan.png`), Open Graph, Twitter Card, serta JSON-LD (`Organization`, `Event`, 3 `VideoObject`).
 - Tersedia `robots.txt` & `sitemap.xml` di root menuju `https://budayakaili.indevs.in/`.
 - ℹ️ **SENGAJA (keputusan owner):** `og:url`, `og:image`, `twitter:image` memakai `https://budayakaili.vercel.app/` meskipun domain live `https://budayakaili.indevs.in/`. **JANGAN diubah** kecuali owner meminta.
 
@@ -134,7 +135,7 @@ Fungsi global: `openWhatsApp(type)`, `showModal(msg)`, `closeModal()`, `openRule
 1. (Dihapus) Domain meta OG `vercel.app` adalah disengaja, bukan bug.
 2. Tanggal event (21–22 Nov 2026) — pastikan konten sesuai status terkini (event bisa sudah lewat; pertimbangkan mode "terima kasih/recap").
 3. Tailwind CDN & `lucide@latest` tidak dipin → risiko perubahan/performa; pertimbangkan versi tetap atau build Tailwind.
-4. Gambar besar (PNG/JPG) belum dioptimasi (WebP/ukuran) — cek ukuran file.
+4. (Selesai) Seluruh foto besar (3–7,6 MB) di `assets/images/` dan `assets/images/galeri/` telah dikompresi ke Full HD `1920px` (~270–460 KB); konversi WebP opsional bila diperlukan nanti.
 5. Ada duplikat `tentang-1.jpg` & `tentang-1.png`; sub-etnik "Rai" duplikat di teks; judul menu mobile "Tentang Event" vs desktop "Tentang".
 6. Statistik/klaim (counter, "500+ peserta tahun lalu", batas 500 peserta) hardcode — verifikasi sebelum diubah.
 7. Validasi kemitraan & beberapa alert belum bilingual; `alert()` bisa diganti toast/modal yang konsisten.
@@ -164,3 +165,6 @@ Fungsi global: `openWhatsApp(type)`, `showModal(msg)`, `closeModal()`, `openRule
 | 2026-11-27 | Ubah embed YouTube menjadi pola click-to-play facade (`playYouTubeEmbed`) dengan `referrerpolicy="strict-origin-when-cross-origin"` & fallback `file://` untuk mencegah YouTube Error 153 | AI agent |
 | 2026-11-27 | Upgrade galeri `#dokumentasi` menjadi album slide foto per kegiatan (`GALLERY_ALBUMS` di `main.js`, tombol Prev/Next, thumbnail strip, keyboard arrow & touch swipe) | AI agent |
 | 2026-11-27 | Audit & perbaikan menyeluruh: fix DOM XSS di `renderSearchResults`, `h1` hero + CSS, hapus duplikat `"Rai"`, `rel="noopener noreferrer"`, honeypot `botcheck`, `aria-label`, tambah `vercel.json` (security headers), `robots.txt`, `sitemap.xml`, `canonical`, dan JSON-LD (`Event`, `Organization`, `VideoObject`) | AI agent |
+| 2026-12-02 | Pisahkan seluruh foto galeri `#dokumentasi` ke `assets/images/galeri/` (`album1-1.jpg` s/d `album6-5.jpg`, 6 album × 5 foto) + caption bilingual ID/EN di `GALLERY_ALBUMS`, serta perbaiki case path `banner5.jpg` pada Hero Slide 5 | AI agent |
+| 2026-12-02 | Optimasi & kompresi otomatis seluruh 15 foto resolusi besar di `assets/images/` dan `assets/images/galeri/` dari total 82,66 MB menjadi 5,94 MB (Full HD `1920px`, ~270–461 KB per foto, hemat ~93%) tanpa mengubah nama file | AI agent |
+| 2026-12-02 | Tambah Featured Video Highlight YouTube (`w_fZfWyJN4k` - *Official Highlight Harmoni Budaya Kaili 2026*) di bagian atas `#dokumentasi` (click-to-play facade, terjemahan ID/EN, `searchIndex`, dan JSON-LD `VideoObject`) | AI agent |
